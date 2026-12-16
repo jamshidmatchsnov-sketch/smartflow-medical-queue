@@ -1,0 +1,681 @@
+.homeContainer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* ─── Hero Section ─────────────────────────────────── */
+.heroSection {
+  background: linear-gradient(135deg, #0E7C86 0%, #1E3A5F 100%);
+  color: #ffffff;
+  padding: 48px 24px 56px;
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .heroSection {
+    padding: 64px 32px 72px;
+  }
+}
+
+.heroInner {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.heroContent {
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.heroBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  width: fit-content;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.pulseDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #2DD4BF;
+  box-shadow: 0 0 10px #2DD4BF;
+  animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.95); opacity: 0.9; }
+  50% { transform: scale(1.4); opacity: 0.4; }
+  100% { transform: scale(0.95); opacity: 0.9; }
+}
+
+.heroTitle {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .heroTitle {
+    font-size: 40px;
+  }
+}
+
+.heroSubtitle {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #E6F4F5;
+  margin: 0;
+  max-width: 600px;
+}
+
+@media (min-width: 768px) {
+  .heroSubtitle {
+    font-size: 17px;
+  }
+}
+
+/* Hero Search Form */
+.searchForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+  background-color: #ffffff;
+  padding: 8px;
+  border-radius: 16px;
+  box-shadow: 0 12px 36px rgba(15, 42, 58, 0.2);
+}
+
+@media (min-width: 640px) {
+  .searchForm {
+    flex-direction: row;
+    align-items: center;
+    padding: 6px 6px 6px 14px;
+    border-radius: 14px;
+  }
+}
+
+.searchInputWrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  padding: 8px 12px;
+}
+
+@media (min-width: 640px) {
+  .searchInputWrapper {
+    padding: 0;
+  }
+}
+
+.searchIcon {
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.heroSearchInput {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--color-text);
+  background: transparent;
+}
+
+.heroSearchInput::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.searchBtn {
+  min-height: 48px;
+  padding: 0 24px !important;
+  font-weight: 600 !important;
+  border-radius: 12px !important;
+}
+
+.highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 8px;
+}
+
+.highlightItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #E6F4F5;
+}
+
+.checkIcon {
+  color: #2DD4BF;
+}
+
+/* ─── Body Wrapper ─────────────────────────────────── */
+.bodyWrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 16px 80px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+@media (min-width: 768px) {
+  .bodyWrap {
+    padding: 44px 24px 80px;
+    gap: 48px;
+  }
+}
+
+/* ─── Upcoming Appointment Alert ───────────────────── */
+.upcomingSection {
+  width: 100%;
+}
+
+.upcomingCard {
+  background: linear-gradient(135deg, #ffffff 0%, #E8F7EE 100%);
+  border: 1px solid #BBF7D0;
+  border-radius: var(--radius-card);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--shadow-card);
+}
+
+@media (min-width: 640px) {
+  .upcomingCard {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.upcomingLeft {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.upcomingIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: var(--color-success);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.upcomingBadgeRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.upcomingDate {
+  font-size: 13px;
+  font-weight: 600;
+  color: #15803D;
+}
+
+.upcomingDoctor {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--color-heading);
+  margin: 0;
+}
+
+.upcomingMeta {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  margin: 2px 0 0;
+}
+
+.viewApptBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+}
+
+@media (min-width: 640px) {
+  .viewApptBtn {
+    align-self: center;
+  }
+}
+
+/* ─── Queue Card ("Navbat — tez orada") ────────────── */
+.queueSection {
+  width: 100%;
+}
+
+.queueCard {
+  background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+  border: 1px solid #BFDBFE;
+  border-radius: var(--radius-card);
+  padding: 20px 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.queueCard:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+}
+
+.queueIconWrapper {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: var(--color-info);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.queueLiveIcon {
+  animation: pulse 1.6s infinite;
+}
+
+.queueContent {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.queueHeaderRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.queueTitle {
+  font-size: 17px;
+  font-weight: 700;
+  color: #1E3A8A;
+  margin: 0;
+}
+
+.queuePill {
+  font-size: 11px;
+  font-weight: 700;
+  background-color: var(--color-info);
+  color: #ffffff;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+
+.queueDesc {
+  font-size: 14px;
+  color: #1E40AF;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ─── Section Shared Styles ────────────────────────── */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.sectionTitle {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-heading);
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .sectionTitle {
+    font-size: 26px;
+  }
+}
+
+.sectionSubtitle {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  margin: 4px 0 0;
+}
+
+.seeAllBtn {
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  padding: 4px 0;
+  flex-shrink: 0;
+  transition: gap 0.2s ease;
+}
+
+.seeAllBtn:hover {
+  gap: 8px;
+}
+
+/* ─── Specialties Grid ─────────────────────────────── */
+.specialtiesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .specialtiesGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .specialtiesGrid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+  }
+}
+
+.specialtyCard {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.specialtyCard:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card);
+}
+
+.specIconWrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background-color: var(--color-primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.specialtyCard:hover .specIconWrap {
+  transform: scale(1.08);
+}
+
+.specIconHeart { color: #E11D48; }
+.specIconBrain { color: #7C3AED; }
+.specIconBaby { color: #0284C7; }
+.specIconEye { color: #059669; }
+.specIconGeneral { color: var(--color-primary); }
+
+.specName {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-heading);
+  line-height: 1.3;
+}
+
+.specHint {
+  font-size: 12px;
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.specSkeleton {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-card);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--color-border);
+}
+
+/* ─── Services Grid ────────────────────────────────── */
+.servicesGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 768px) {
+  .servicesGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+}
+
+.serviceCard {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.serviceCard:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-card);
+}
+
+.serviceInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.serviceName {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-heading);
+  margin: 0;
+}
+
+.serviceMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.serviceDuration {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.serviceDot {
+  color: var(--color-border);
+}
+
+.servicePrice {
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.bookServiceBtn {
+  flex-shrink: 0;
+  border-radius: var(--radius-btn) !important;
+}
+
+.serviceSkeleton {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-card);
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px solid var(--color-border);
+}
+
+.emptyNote {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+/* ─── Hospital Details Card ────────────────────────── */
+.hospitalCard {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.hospCardTop {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.hospIcon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hospHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hospTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-heading);
+  margin: 0;
+}
+
+.hospAddress {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.pinIcon {
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.hospDetailsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+}
+
+@media (min-width: 640px) {
+  .hospDetailsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.hospDetail {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.detailIcon {
+  color: var(--color-primary);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.detailLabel {
+  display: block;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  margin-bottom: 2px;
+}
+
+.detailVal {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-heading);
+}
+
+.phoneLink {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.phoneLink:hover {
+  text-decoration: underline;
+}

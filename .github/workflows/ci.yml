@@ -1,0 +1,58 @@
+name: SmartFlow CI Security & Tests
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  secret-scan:
+    name: Gitleaks Secret Scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  backend-build-test-audit:
+    name: Backend Build, Unit Tests & Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: backend_api/package-lock.json
+      - name: Install dependencies
+        working-directory: backend_api
+        run: npm ci
+      - name: Build backend
+        working-directory: backend_api
+        run: npm run build
+      - name: Run unit tests
+        working-directory: backend_api
+        run: npm test
+      - name: Security audit (high+)
+        working-directory: backend_api
+        run: npm audit --audit-level=high
+
+  frontend-build-audit:
+    name: Frontend Build & Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build web_admin
+        working-directory: web_admin
+        run: npm ci && npm run build && npm audit --audit-level=high
+      - name: Build mobile_app
+        working-directory: mobile_app
+        run: npm ci && npm run build && npm audit --audit-level=high
+

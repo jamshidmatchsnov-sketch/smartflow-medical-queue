@@ -1,0 +1,425 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 16px 80px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 40px 24px 80px;
+    gap: 32px;
+  }
+}
+
+/* ─── Header ───────────────────────────────────────── */
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+  }
+}
+
+.title {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--color-heading);
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+@media (min-width: 768px) {
+  .title {
+    font-size: 32px;
+  }
+}
+
+.subtitle {
+  font-size: 15px;
+  color: var(--color-text-secondary);
+  margin: 4px 0 0;
+}
+
+/* ─── Filter Pills ─────────────────────────────────── */
+.filterPills {
+  display: flex;
+  background-color: var(--color-surface);
+  padding: 4px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  width: fit-content;
+}
+
+.pillBtn {
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.pillBtn:hover {
+  color: var(--color-primary);
+}
+
+.pillActive {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  box-shadow: 0 1px 3px rgba(14, 124, 134, 0.3);
+}
+
+.pillActive:hover {
+  color: #ffffff;
+}
+
+/* ─── Appointments Grid (Desktop 2 col, Mobile 1 col) ─ */
+.appointmentsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 900px) {
+  .appointmentsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+.skeletonCard {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 20px;
+}
+
+.emptyWrap {
+  grid-column: 1 / -1;
+  padding: 48px 0;
+}
+
+/* ─── Appointment Card ─────────────────────────────── */
+.appointmentCard {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.appointmentCard:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-card);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.docInfo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.docAvatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-heading));
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.docName {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-heading);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.specialtyName {
+  font-size: 13px;
+  color: var(--color-primary);
+  font-weight: 600;
+  margin: 2px 0 0;
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+}
+
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.metaItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.metaIcon {
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.serviceRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--color-bg);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+}
+
+.serviceIcon {
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.serviceName {
+  font-weight: 500;
+  color: var(--color-heading);
+  flex: 1;
+}
+
+.servicePrice {
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.notesBox {
+  background-color: #F8FAFC;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--color-info);
+  font-size: 12px;
+}
+
+.notesLabel {
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  display: block;
+}
+
+.notesText {
+  color: var(--color-text);
+  margin: 2px 0 0;
+}
+
+.cancelledBox {
+  background-color: var(--color-error-bg);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--color-error);
+  font-size: 12px;
+}
+
+.cancelledLabel {
+  font-weight: 600;
+  color: var(--color-error);
+  display: block;
+}
+
+.cancelledText {
+  color: #991B1B;
+  margin: 2px 0 0;
+}
+
+.cardActions {
+  display: flex;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+}
+
+.actionBtn {
+  flex: 1;
+  min-height: 40px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  font-weight: 600 !important;
+}
+
+/* ─── Auth Notice Card ─────────────────────────────── */
+.authNoticeCard {
+  max-width: 500px;
+  margin: 60px auto;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 40px 32px;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.authNoticeIcon {
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.authNoticeTitle {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-heading);
+  margin: 0;
+}
+
+.authNoticeDesc {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.authBtn {
+  margin-top: 8px;
+  min-width: 200px;
+}
+
+/* ─── Dialogs ──────────────────────────────────────── */
+.cancelDialogContent,
+.rescheduleDialogContent {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 8px;
+}
+
+.cancelWarningText {
+  font-size: 15px;
+  color: var(--color-text);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.dialogSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dialogLabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-heading);
+}
+
+.dialogActions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.datesScroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.dateBtn {
+  padding: 8px 12px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-input);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.dateBtn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.dateBtnActive {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.slotsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.slotsSkeletonGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.noSlotsBox {
+  padding: 16px;
+  text-align: center;
+  background-color: var(--color-bg);
+  border-radius: var(--radius-input);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}

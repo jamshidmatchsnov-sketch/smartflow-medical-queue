@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>SmartFlow — Tibbiy Qabul va Navbat Tizimi</title>
+    
+    <!-- Primary Branding -->
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0E7C86" />
+
+    <!-- Apple Web App Meta -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="SmartFlow" />
+
+    <!-- Standard SEO & Description -->
+    <meta name="description" content="SmartFlow — Ko'p klinikali onlayn shifokor qabuli, eng yaqin klinikalar xaritasi va jonli navbat platformasi" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <!-- Capture PWA install prompt before React bundle loads -->
+    <script>
+      window.deferredInstallPrompt = null;
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        window.deferredInstallPrompt = e;
+      });
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

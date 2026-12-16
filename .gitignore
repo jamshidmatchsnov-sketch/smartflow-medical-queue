@@ -1,4 +1,61 @@
+# Dependencies
 node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
 dist/
+dev-dist/
+build/
+.next/
+out/
+
+# Local helper & one-off dev scripts
+start-smartflow.bat
+stop-smartflow.bat
+backend_api/check_db.js
+backend_api/test_admin_e2e.js
+backend_api/test_e2e_flow.js
+
+# Environment files
 .env
+.env.local
+.env.*.local
+.env.test
+.env*.test
+.env.*
+!.env.example
+!.env.test.example
+
+# Logs
 *.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# TypeScript
+*.tsbuildinfo
+
+# Testing
+coverage/
+
+# Uploads & private verification documents
+uploads/
+storage/
+
+# Temp
+tmp/
+scratch_npm/
